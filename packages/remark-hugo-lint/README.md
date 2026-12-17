@@ -28,6 +28,20 @@ await writeFile('out.md', await formatter.format(await readFile('in.md', 'utf8')
 
 The options are [remark-hugo-shortcodes](https://github.com/Liquid-JS/md-shortcodes-lint/tree/master/packages/remark-hugo-shortcodes#options)'.
 
+## Command
+
+`remark-hugo-lint` checks that a git repository's markdown files are formatted, and fails if any aren't; `--fix` formats them. Pathspecs pick the files the way git does, e.g. `docs` or `':!archive'`; without them, it takes every markdown file that isn't ignored.
+
+```json
+{
+    "scripts": {
+        "lint:md": "remark-hugo-lint --fix"
+    }
+}
+```
+
+It uses the VS Code extension's default settings: shortcodes in text, with markdown in their `title`, `alt` and `caption`.
+
 ## Style
 
 -   `-` bullets with the text at the next tab stop, numbered lists in order

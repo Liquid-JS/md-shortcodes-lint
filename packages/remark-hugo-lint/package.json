@@ -20,7 +20,8 @@
         "formatter",
         "hugo",
         "shortcodes",
-        "front-matter"
+        "front-matter",
+        "cli"
     ],
     "exports": {
         ".": {
@@ -28,6 +29,7 @@
             "default": "./dist/index.js"
         }
     },
+    "bin": "./dist/cli.js",
     "main": "./dist/index.js",
     "types": "./dist/index.d.ts",
     "sideEffects": false,
