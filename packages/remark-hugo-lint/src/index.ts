@@ -59,6 +59,9 @@ const yamlStyle = { flowLevel: 1, lineWidth: -1, scalarStyleRules: [multilineDou
 // YAML front matter between `---` lines (or `= yaml =`), ending at `---` or `...`
 const frontMatter = /^\uFEFF?(?:---|= yaml =)[ \t]*\r?\n([\s\S]*?)^(?:---|\.\.\.)[ \t]*(?:\r?\n|$)/m
 
+// A YAML comment: `#` at the start of a line or after whitespace (or in a quoted value, which keeps the front matter too)
+const yamlComment = /(?:^|\s)#/
+
 const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 /**
@@ -84,14 +87,19 @@ export class Formatter {
     }
 
     /**
-     * Formats a markdown document, with its YAML front matter; front matter that isn't valid YAML is kept as it is
+     * Formats a markdown document, with its YAML front matter; front matter with comments or that isn't valid YAML is
+     * kept as it is
      */
     async format(code: string) {
         let out = ''
         let content = code
 
         const match = frontMatter.exec(code)
-        if (match?.index === 0) {
+        if (match?.index === 0 && yamlComment.test(match[1])) {
+            // Writing it again would lose the comments
+            out = match[0].trimEnd() + '\n'
+            content = code.slice(match[0].length)
+        } else if (match?.index === 0) {
             try {
                 const attributes = load(match[1])
                 if (attributes && typeof attributes == 'object' && Object.keys(attributes).length) {

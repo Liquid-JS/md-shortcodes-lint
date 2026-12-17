@@ -61,6 +61,11 @@ describe('remark-hugo-lint', () => {
         it('leaves front matter that isn\'t YAML as it is', async () => {
             expect(await format('---\na: [b\n---\n\n*Text*\n')).to.equal('---\na: [b\n---\n\n_Text_\n')
         })
+
+        it('leaves YAML front matter with comments as it is, so they stay', async () => {
+            expect(await format('---\n# Draft\ntitle: A # short\nlist:\n  - a\n---\n\n*Text*\n'))
+                .to.equal('---\n# Draft\ntitle: A # short\nlist:\n  - a\n---\n\n_Text_\n')
+        })
     })
 
     describe('shortcodes', () => {

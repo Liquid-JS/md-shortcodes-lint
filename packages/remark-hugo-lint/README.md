@@ -35,7 +35,7 @@ The options are [remark-hugo-shortcodes](https://github.com/Liquid-JS/md-shortco
 -   code fenced with backticks when it has a language, indented otherwise
 -   hard breaks as two spaces, and tables with their columns lined up
 -   typographic quotes, dashes and ellipses in text written as plain `"`, `'`, `--`, `---` and `...`; code stays as it is
--   front matter with one line per value and collections inline; front matter that isn't valid YAML stays as it is
+-   front matter with one line per value and collections inline; front matter with comments, or that isn't valid YAML, stays as it is
 -   GitHub markdown: tables, task lists, strikethrough, footnotes and links
 
 `markdownStyle` holds the settings for remark-stringify.
