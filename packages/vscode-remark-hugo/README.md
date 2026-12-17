@@ -1,13 +1,27 @@
 # Hugo markdown formatter
 
-[![Licence](https://flat.badgen.net/github/license/HitkoDev/md-shortcodes-lint?color=blue)](https://opensource.org/licenses/GPL-3.0)
-[![Visual Studio Marketplace](https://flat.badgen.net/vs-marketplace/v/HitkoDev.vscode-remark-hugo?color=blue)](https://marketplace.visualstudio.com/items?itemName=HitkoDev.vscode-remark-hugo)
+[![GitHub license](https://img.shields.io/github/license/Liquid-JS/md-shortcodes-lint.svg)](https://github.com/Liquid-JS/md-shortcodes-lint/blob/master/LICENSE)
+[![installs](https://flat.badgen.net/vs-marketplace/i/HitkoDev.vscode-remark-hugo)](https://marketplace.visualstudio.com/items?itemName=HitkoDev.vscode-remark-hugo)
+[![version](https://flat.badgen.net/vs-marketplace/v/HitkoDev.vscode-remark-hugo)](https://marketplace.visualstudio.com/items?itemName=HitkoDev.vscode-remark-hugo)
 
-[Remark](https://github.com/gnab/remark)-based code formatter (and linter) for markdown with support for [Hugo](https://gohugo.io/content-management/shortcodes/)-style shortcodes.
+[remark](https://github.com/remarkjs/remark)-based formatter for markdown with [Hugo](https://gohugo.io/content-management/shortcodes/)-style shortcodes and YAML front matter, in the style of [remark-hugo-lint](https://github.com/Liquid-JS/md-shortcodes-lint/tree/master/packages/remark-hugo-lint#style). Use **Format Document** or **Format Selection** on a markdown file.
 
-[![Get extension](https://raw.githubusercontent.com/HitkoDev/md-shortcodes-lint/master/packages/vscode-remark-hugo/images/install.png)](https://marketplace.visualstudio.com/items?itemName=HitkoDev.vscode-remark-hugo)
+## Settings
 
-### See also
+| Setting                         | Default                            | What it does                                                             |
+| ------------------------------- | ---------------------------------- | ------------------------------------------------------------------------ |
+| `remarkHugo.disableFormatter`   | `false`                            | Turns the formatter off                                                  |
+| `remarkHugo.tokens`             | `[["{{<", ">}}"], ["{{%", "%}}"]]` | Shortcode tokens, as `[start, end]`                                      |
+| `remarkHugo.inlineMode`         | `true`                             | Find shortcodes within text, not only on lines of their own              |
+| `remarkHugo.markdownAttributes` | `["title", "alt", "caption"]`      | Named parameters whose values are markdown, formatted as the document is |
 
--   [Remark shortcodes plugin](https://github.com/HitkoDev/md-shortcodes-lint/tree/master/packages/remark-hugo-shortcodes)
--   [Linter / formatter for markdown](https://github.com/HitkoDev/md-shortcodes-lint/tree/master/packages/remark-hugo-lint)
+[![Get extension](https://raw.githubusercontent.com/Liquid-JS/md-shortcodes-lint/master/packages/vscode-remark-hugo/images/install.png)](https://marketplace.visualstudio.com/items?itemName=HitkoDev.vscode-remark-hugo)
+
+## See also
+
+-   [remark shortcodes plugin](https://github.com/Liquid-JS/md-shortcodes-lint/tree/master/packages/remark-hugo-shortcodes)
+-   [Formatter for markdown](https://github.com/Liquid-JS/md-shortcodes-lint/tree/master/packages/remark-hugo-lint)
+
+## License
+
+[MIT License](https://github.com/Liquid-JS/md-shortcodes-lint/blob/master/LICENSE)

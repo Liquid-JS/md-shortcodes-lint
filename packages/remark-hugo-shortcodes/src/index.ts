@@ -1,59 +1,54 @@
-import { PartialRemarkOptions } from 'remark'
-// tslint:disable-next-line: no-implicit-dependencies
-import { Processor } from 'unified'
-import { shortcodeCompiler } from './compiler'
-import { getTokenizer } from './parser'
-import { cleanCurly, isRemarkCompiler, isRemarkParser, isShortcodeAST, ShortcodeAST } from './utils'
+import { fromMarkdown } from 'mdast-util-from-markdown'
+import { toMarkdown } from 'mdast-util-to-markdown'
+// The processor data these plugins declare: the extensions and settings shortcodes add to and format with
+import type {} from 'remark-parse'
+import type {} from 'remark-stringify'
+import type { Processor } from 'unified'
+import { shortcodeFromMarkdown, shortcodeToMarkdown } from './mdast.ts'
+import { cleanCurly, defaultTokens, type ShortcodeTokens } from './shortcode.ts'
+import { shortcodeSyntax } from './syntax.ts'
 
 export interface ShortcodeOptions {
     /**
-     * Array of shortcode tokens as `[start, end]`
+     * Shortcode tokens, as `[start, end]`
      *
-     * @default ```
-     * [ ['{{<', '>}}'], ['{{%', '%}}'] ]
-     * ```
+     * @default [['{{<', '>}}'], ['{{%', '%}}']]
      */
-    tokens?: Array<[string, string]>
+    tokens?: ReadonlyArray<readonly [string, string]>
     /**
-     * Whether to parse inline shortcodes
+     * Find shortcodes within text; otherwise only shortcodes on lines of their own are found, as blocks
      *
      * @default false
      */
-    inlineMode?: boolean,
-
+    inlineMode?: boolean
     /**
-     * Attributes where value contains markdown
+     * Named parameters (case-insensitive) whose values are markdown, formatted as the document is
      *
      * @default []
      */
-    markdownAttributes?: string[]
+    markdownAttributes?: ReadonlyArray<string>
 }
 
-export function shortcodes(this: Processor<PartialRemarkOptions>, options?: ShortcodeOptions) {
-    const tokens: Array<[string, string]> = (options || {}).tokens || [
-        ['{{<', '>}}'],
-        ['{{%', '%}}']
-    ]
-    const inlineMode = (options || {}).inlineMode || false
-    const markdownAttributes = new Set((options || {}).markdownAttributes || [])
+/**
+ * remark plugin for Hugo-style shortcodes: parses them into `shortcode` nodes and writes them back
+ */
+export function shortcodes(this: Processor, options: ShortcodeOptions = {}) {
+    const data = this.data()
+    const tokens: ReadonlyArray<ShortcodeTokens> = options.tokens ?? defaultTokens
+    const markdownAttributes = new Set((options.markdownAttributes ?? []).map(name => name.toLowerCase()))
 
-    if (isRemarkParser(this.Parser)) {
-        const parser = this.Parser.prototype
-        const tokenizers = inlineMode ? parser.inlineTokenizers : (parser as any).blockTokenizers as typeof parser.inlineTokenizers
-        const methods = inlineMode ? parser.inlineMethods : parser.blockMethods
-
-        tokenizers.shortcode = getTokenizer(tokens, markdownAttributes)
-        methods.splice(methods.indexOf('html'), 0, 'shortcode')
+    // With the document's own extensions and settings, as they are when it's written
+    const formatMarkdown = (value: string) => {
+        const tree = fromMarkdown(value, { extensions: data.micromarkExtensions ?? [], mdastExtensions: data.fromMarkdownExtensions ?? [] })
+        return cleanCurly(toMarkdown(tree, { ...data.settings, extensions: data.toMarkdownExtensions ?? [] })).trim()
     }
 
-    if (isRemarkCompiler(this.Compiler)) {
-        const compiler = this.Compiler.prototype
-        compiler.visitors.shortcode = shortcodeCompiler
-    }
+    ;(data.micromarkExtensions ??= []).push(shortcodeSyntax(tokens, !options.inlineMode))
+    ;(data.fromMarkdownExtensions ??= []).push(shortcodeFromMarkdown(tokens))
+    ;(data.toMarkdownExtensions ??= []).push(shortcodeToMarkdown(markdownAttributes, formatMarkdown))
 }
 
-export {
-    cleanCurly,
-    isShortcodeAST,
-    ShortcodeAST
-}
+export default shortcodes
+
+export { cleanCurly, defaultTokens, escapeAttribute, isShortcode, isShortcodeAST, parseShortcode, writeShortcode } from './shortcode.ts'
+export type { Shortcode, ShortcodeAST, ShortcodeAttribute, ShortcodeTokens } from './shortcode.ts'
