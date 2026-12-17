@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.4.0](https://github.com/Liquid-JS/md-shortcodes-lint/compare/v0.3.2...v0.4.0) (2026-12-17)
+
+### Bug Fixes
+
+-   **remark-hugo-lint:** write lists by code, and mailto links, so they read back the same ([a6c731e](https://github.com/Liquid-JS/md-shortcodes-lint/commit/a6c731edb1134e9c5f0e1f7079c6ef30d4f98c4b))
+
+### Features
+
+-   **remark-hugo-lint:** add a remark-hugo-lint command to check and format a repository's markdown ([ffbf52e](https://github.com/Liquid-JS/md-shortcodes-lint/commit/ffbf52e18c60e0b82cbf7b94268d5a866673e298))
+
 ## [0.3.2](https://github.com/Liquid-JS/md-shortcodes-lint/compare/v0.3.1...v0.3.2) (2026-12-17)
 
 ### Bug Fixes
