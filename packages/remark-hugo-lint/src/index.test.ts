@@ -48,6 +48,26 @@ describe('remark-hugo-lint', () => {
         })
     })
 
+    describe('code and lists', () => {
+        it('fences code next to a list, so the list stays as it is', async () => {
+            expect(await format('1. a\n2. b\n\n```\ncode\n```\n\n3. c\n')).to.equal('1.  a\n2.  b\n\n```\ncode\n```\n\n3.  c\n')
+        })
+
+        it('fences code in a list item, which stays tight', async () => {
+            expect(await format('- a\n  ```\n  code\n  ```\n- b\n')).to.equal('-   a\n    ```\n    code\n    ```\n-   b\n')
+        })
+
+        it('indents code elsewhere', async () => {
+            expect(await format('Text\n\n```\ncode\n```\n')).to.equal('Text\n\n    code\n')
+        })
+    })
+
+    describe('links', () => {
+        it('keeps the brackets of a mailto: link that isn\'t to an email address', async () => {
+            expect(await format('[a@1.0.](mailto:a@1.0.) [a@b.c](mailto:a@b.c)\n')).to.equal('[a@1.0.](mailto:a@1.0.) <a@b.c>\n')
+        })
+    })
+
     describe('front matter', () => {
         it('writes YAML front matter in its style: one line per value, collections inline', async () => {
             expect(await format('---\ntitle: \'A “quoted” title\'\nintro: "Line\\nline"\nnested:\n  list:\n    - a\n---\n\nText\n'))

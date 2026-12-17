@@ -46,7 +46,7 @@ It uses the VS Code extension's default settings: shortcodes in text, with markd
 
 -   `-` bullets with the text at the next tab stop, numbered lists in order
 -   `_emphasis_`, `**strong**`, `#` headings and `* * *` rules
--   code fenced with backticks when it has a language, indented otherwise
+-   code fenced with backticks when it has a language or is in or next to a list, indented otherwise
 -   hard breaks as two spaces, and tables with their columns lined up
 -   typographic quotes, dashes and ellipses in text written as plain `"`, `'`, `--`, `---` and `...`; code stays as it is
 -   front matter with one line per value and collections inline; front matter with comments, or that isn't valid YAML, stays as it is

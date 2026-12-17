@@ -1,5 +1,6 @@
 import { DEFAULT_SCALAR_STYLE_RULES, dump, load, SCALAR_STYLE, type ScalarStyleRule } from 'js-yaml'
-import type { Nodes, Root } from 'mdast'
+import type { Code, Link, Nodes, Parents, Root } from 'mdast'
+import { defaultHandlers, type Join } from 'mdast-util-to-markdown'
 import { cleanCurly, defaultTokens, shortcodes, type ShortcodeOptions } from 'remark-hugo-shortcodes'
 import remarkGfm from 'remark-gfm'
 import remarkParse from 'remark-parse'
@@ -7,9 +8,38 @@ import remarkStringify, { type Options as StringifyOptions } from 'remark-string
 import { unified } from 'unified'
 
 /**
+ * Whether code is in a list item or right before or after a list, where indented code would change the list: join it,
+ * make it loose, or turn a list after it that doesn't start at 1 into text
+ */
+function inOrNextToList(node: Code, parent?: Parents) {
+    if (parent?.type == 'listItem')
+        return true
+    const siblings: Nodes[] = parent?.children ?? []
+    const index = siblings.indexOf(node)
+    return siblings[index - 1]?.type == 'list' || siblings[index + 1]?.type == 'list'
+}
+
+/**
+ * Lines before code that's fenced for a list, as fenced code has them: a blank line after a list (indented code would
+ * need `<!---->` there), and in a list item none unless the item has blank lines (indented code would make it loose)
+ */
+const beforeListCode: Join = (left, right, parent) => {
+    if (right.type != 'code' || right.lang)
+        return undefined
+    if (parent.type == 'listItem')
+        return parent.spread ? 1 : 0
+    if (left.type == 'list')
+        return 1
+    return undefined
+}
+
+// An email autolink's address, as CommonMark reads one
+const email = /^mailto:[\w.!#$%&'*+/=?^`{|}~-]+@[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?(?:\.[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?)*$/i
+
+/**
  * How formatted markdown is written: `-` bullets with the text at the next tab stop, `_emphasis_`, `**strong**`,
- * code fenced with backticks when it has a language (indented otherwise), `#` headings, `* * *` rules, hard breaks as
- * two spaces, and tables with their columns lined up
+ * code fenced with backticks when it has a language or is in or next to a list (indented otherwise), `#` headings, `* * *`
+ * rules, hard breaks as two spaces, and tables with their columns lined up
  */
 export const markdownStyle: StringifyOptions = {
     bullet: '-',
@@ -26,9 +56,34 @@ export const markdownStyle: StringifyOptions = {
     setext: false,
     closeAtx: false,
     quote: '"',
+    join: [beforeListCode],
     handlers: {
         // Hard breaks as two spaces at the end of the line
-        break: () => '  \n'
+        break: () => '  \n',
+        // A mailto: link to what isn't an email address keeps its brackets, which as an autolink would be text
+        link: (node: Link, parent, state, info) => {
+            if (!node.url.startsWith('mailto:') || email.test(node.url))
+                return defaultHandlers.link(node, parent, state, info)
+            const { resourceLink } = state.options
+            state.options.resourceLink = true
+            try {
+                return defaultHandlers.link(node, parent, state, info)
+            } finally {
+                state.options.resourceLink = resourceLink
+            }
+        },
+        // Fenced in or next to a list, which indented code would change
+        code: (node: Code, parent, state, info) => {
+            if (!inOrNextToList(node, parent))
+                return defaultHandlers.code(node, parent, state, info)
+            const { fences } = state.options
+            state.options.fences = true
+            try {
+                return defaultHandlers.code(node, parent, state, info)
+            } finally {
+                state.options.fences = fences
+            }
+        }
     }
 }
 
