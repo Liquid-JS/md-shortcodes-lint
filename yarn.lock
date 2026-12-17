@@ -5720,7 +5720,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"remark-hugo-lint@npm:^0.2.13, remark-hugo-lint@workspace:^, remark-hugo-lint@workspace:packages/remark-hugo-lint":
+"remark-hugo-lint@npm:^0.3.2, remark-hugo-lint@workspace:^, remark-hugo-lint@workspace:packages/remark-hugo-lint":
   version: 0.0.0-use.local
   resolution: "remark-hugo-lint@workspace:packages/remark-hugo-lint"
   dependencies:
@@ -5729,16 +5729,18 @@ __metadata:
     js-yaml: "npm:^5.6.0"
     mocha: "npm:^12.0.3"
     remark-gfm: "npm:^4.0.1"
-    remark-hugo-shortcodes: "npm:^0.2.13"
+    remark-hugo-shortcodes: "npm:^0.3.1"
     remark-parse: "npm:^11.0.0"
     remark-stringify: "npm:^11.0.0"
     rimraf: "npm:^6.1.5"
     typescript: "npm:<7.0.0"
     unified: "npm:^11.0.5"
+  bin:
+    remark-hugo-lint: ./dist/cli.js
   languageName: unknown
   linkType: soft
 
-"remark-hugo-shortcodes@npm:^0.2.13, remark-hugo-shortcodes@workspace:packages/remark-hugo-shortcodes":
+"remark-hugo-shortcodes@npm:^0.3.1, remark-hugo-shortcodes@workspace:packages/remark-hugo-shortcodes":
   version: 0.0.0-use.local
   resolution: "remark-hugo-shortcodes@workspace:packages/remark-hugo-shortcodes"
   dependencies:
@@ -6778,7 +6780,7 @@ __metadata:
     "@types/vscode": "npm:~1.100.0"
     "@vscode/vsce": "npm:^4.1.1"
     google-closure-compiler: "npm:^20261216.0.0"
-    remark-hugo-lint: "npm:^0.2.13"
+    remark-hugo-lint: "npm:^0.3.2"
     rimraf: "npm:^6.1.5"
     rollup: "npm:^5.0.2"
     tslib: "npm:^2.9.1"

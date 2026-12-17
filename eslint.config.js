@@ -271,7 +271,7 @@ export default defineConfig(
     },
     {
         // The extension is bundled: everything it imports is a dev dependency
-        files: ['**/*.test.ts', '**/*.config.js', '**/*.config.ts', 'scripts/**', 'packages/vscode-remark-hugo/src/**'],
+        files: ['**/*.test.ts', '**/*.config.js', '**/*.config.ts', 'packages/vscode-remark-hugo/src/**'],
         rules: {
             '@import/no-extraneous-dependencies': [
                 'error',

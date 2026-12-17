@@ -28,7 +28,6 @@
     },
     "include": [
         "packages/remark-hugo-*/src",
-        "scripts",
         "*.config.ts",
         "eslint.config.js"
     ]
