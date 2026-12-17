@@ -15,14 +15,14 @@
     },
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/HitkoDev/md-shortcodes-lint.git"
+        "url": "git+https://github.com/Liquid-JS/md-shortcodes-lint.git"
     },
-    "author": "HitkoDev",
-    "license": "GPL-3.0",
+    "author": "HitkoDev <development@hitko.si>",
+    "license": "MIT",
     "bugs": {
-        "url": "https://github.com/HitkoDev/md-shortcodes-lint/issues"
+        "url": "https://github.com/Liquid-JS/md-shortcodes-lint/issues"
     },
-    "homepage": "https://github.com/HitkoDev/md-shortcodes-lint#readme",
+    "homepage": "https://github.com/Liquid-JS/md-shortcodes-lint#readme",
     "workspaces": {
         "packages": [
             "packages/*"

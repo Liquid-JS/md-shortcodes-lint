@@ -1,6 +1,6 @@
 # remark-hugo-shortcodes
 
-[![Licence](https://flat.badgen.net/github/license/HitkoDev/md-shortcodes-lint?color=blue)](https://opensource.org/licenses/GPL-3.0)
+[![Licence](https://flat.badgen.net/github/license/Liquid-JS/md-shortcodes-lint?color=blue)](https://opensource.org/licenses/MIT)
 [![NPM](https://flat.badgen.net/npm/v/remark-hugo-shortcodes?color=blue)](https://www.npmjs.com/package/remark-hugo-shortcodes)
 
 [Remark](https://github.com/gnab/remark) parser & compiler for [Hugo](https://gohugo.io/content-management/shortcodes/)-style shortcodes.
@@ -22,5 +22,5 @@ const rm = remark()
 
 ### See also
 
--   [Linter / formatter for markdown](https://github.com/HitkoDev/md-shortcodes-lint/tree/master/packages/remark-hugo-lint)
--   [VS Code extension](https://github.com/HitkoDev/md-shortcodes-lint/tree/master/packages/vscode-remark-hugo)
+-   [Linter / formatter for markdown](https://github.com/Liquid-JS/md-shortcodes-lint/tree/master/packages/remark-hugo-lint)
+-   [VS Code extension](https://github.com/Liquid-JS/md-shortcodes-lint/tree/master/packages/vscode-remark-hugo)
