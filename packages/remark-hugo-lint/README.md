@@ -1,30 +1,50 @@
 # remark-hugo-lint
 
-[![Licence](https://flat.badgen.net/github/license/Liquid-JS/md-shortcodes-lint?color=blue)](https://opensource.org/licenses/MIT)
-[![NPM](https://flat.badgen.net/npm/v/remark-hugo-lint?color=blue)](https://www.npmjs.com/package/remark-hugo-lint)
+[![GitHub license](https://img.shields.io/github/license/Liquid-JS/md-shortcodes-lint.svg)](https://github.com/Liquid-JS/md-shortcodes-lint/blob/master/LICENSE)
+[![npm](https://img.shields.io/npm/dm/remark-hugo-lint.svg)](https://www.npmjs.com/package/remark-hugo-lint)
+[![version](https://img.shields.io/npm/v/remark-hugo-lint.svg)](https://www.npmjs.com/package/remark-hugo-lint)
 
-[Remark](https://github.com/gnab/remark)-based linter for markdown with [Hugo](https://gohugo.io/content-management/shortcodes/)-style shortcodes.
+[remark](https://github.com/remarkjs/remark)-based formatter for markdown with [Hugo](https://gohugo.io/content-management/shortcodes/)-style shortcodes and YAML front matter.
+
+## Installation
+
+    npm install remark-hugo-lint
+
+The package is ESM only.
 
 ## Example
 
 ```js
-import { promises } from 'fs'
-import { Formatter } from '.'
+import { readFile, writeFile } from 'node:fs/promises'
+import { Formatter } from 'remark-hugo-lint'
 
 const formatter = new Formatter({
-    tokens: [['[[', ']]']],
     inlineMode: true,
     markdownAttributes: ['title', 'alt', 'caption']
 })
 
-promises.readFile('in.md', 'utf8')
-    .then(code => formatter.format(code))
-    .then(clean => promises.writeFile('out.md', Buffer.from(clean)))
-    .then(() => console.log('Done!'))
-
+await writeFile('out.md', await formatter.format(await readFile('in.md', 'utf8')))
 ```
 
-### See also
+The options are [remark-hugo-shortcodes](https://github.com/Liquid-JS/md-shortcodes-lint/tree/master/packages/remark-hugo-shortcodes#options)'.
 
--   [Remark shortcodes plugin](https://github.com/Liquid-JS/md-shortcodes-lint/tree/master/packages/remark-hugo-shortcodes)
+## Style
+
+-   `-` bullets with the text at the next tab stop, numbered lists in order
+-   `_emphasis_`, `**strong**`, `#` headings and `* * *` rules
+-   code fenced with backticks when it has a language, indented otherwise
+-   hard breaks as two spaces, and tables with their columns lined up
+-   typographic quotes, dashes and ellipses in text written as plain `"`, `'`, `--`, `---` and `...`; code stays as it is
+-   front matter with one line per value and collections inline; front matter that isn't valid YAML stays as it is
+-   GitHub markdown: tables, task lists, strikethrough, footnotes and links
+
+`markdownStyle` holds the settings for remark-stringify.
+
+## See also
+
+-   [remark shortcodes plugin](https://github.com/Liquid-JS/md-shortcodes-lint/tree/master/packages/remark-hugo-shortcodes)
 -   [VS Code extension](https://github.com/Liquid-JS/md-shortcodes-lint/tree/master/packages/vscode-remark-hugo)
+
+## License
+
+[MIT License](https://github.com/Liquid-JS/md-shortcodes-lint/blob/master/LICENSE)

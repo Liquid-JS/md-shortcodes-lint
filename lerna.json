@@ -1,13 +1,11 @@
 {
-    "packages": [
-        "packages/*"
-    ],
+    "$schema": "node_modules/lerna/schemas/lerna-schema.json",
     "version": "0.2.13",
     "npmClient": "yarn",
-    "useWorkspaces": true,
     "command": {
-        "publish": {
-            "conventionalCommits": true
+        "version": {
+            "conventionalCommits": true,
+            "message": "chore(release): %s"
         }
     }
 }

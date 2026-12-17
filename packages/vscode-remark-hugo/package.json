@@ -2,11 +2,13 @@
     "name": "vscode-remark-hugo",
     "displayName": "Hugo markdown formatter",
     "version": "0.2.13",
-    "description": "Remark-based code formatter for Hugo markdown",
+    "description": "remark-based formatter for markdown with Hugo-style shortcodes",
     "private": true,
+    "type": "module",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/Liquid-JS/md-shortcodes-lint.git"
+        "url": "git+https://github.com/Liquid-JS/md-shortcodes-lint.git",
+        "directory": "packages/vscode-remark-hugo"
     },
     "author": "HitkoDev <development@hitko.si>",
     "license": "MIT",
@@ -14,13 +16,10 @@
         "url": "https://github.com/Liquid-JS/md-shortcodes-lint/issues"
     },
     "homepage": "https://github.com/Liquid-JS/md-shortcodes-lint/tree/master/packages/vscode-remark-hugo#readme",
-    "main": "dist/index.js",
-    "esnext": "dist/index.js",
-    "module": "dist/index.js",
-    "types": "dist/index.d.ts",
+    "main": "./dist/extension.js",
     "publisher": "HitkoDev",
     "engines": {
-        "vscode": "^1.6.0"
+        "vscode": "^1.100.0"
     },
     "categories": [
         "Formatters",
@@ -92,45 +91,29 @@
         }
     },
     "scripts": {
-        "test": "mocha --parallel",
-        "coverage": "nyc mocha",
-        "build": "vsce package -o vscode-remark-hugo.vsix",
-        "build:tsc": "tsc -p tsconfig.production.json",
-        "build:bundle": "rollup -c ./rollup.config.js",
-        "watch": "tsc -p tsconfig.production.json -w",
-        "lint": "tslint --fix --project .",
-        "vscode:prepublish": "yarn build:tsc && yarn build:bundle",
-        "vs-publish": "yarn build && vsce publish --packagePath vscode-remark-hugo.vsix || echo skipping"
+        "build": "rimraf dist && rollup -c rollup.config.ts",
+        "package": "yarn build && vsce package --no-dependencies -o vscode-remark-hugo.vsix",
+        "vs-publish": "yarn package && vsce publish --no-dependencies --packagePath vscode-remark-hugo.vsix || echo skipping"
     },
     "files": [
-        "dist",
-        "images"
+        "dist/extension.js",
+        "images/icon.png",
+        "LICENSE"
     ],
     "devDependencies": {
-        "@rollup/plugin-commonjs": "^19.0.0",
-        "@rollup/plugin-json": "^4.1.0",
-        "@rollup/plugin-node-resolve": "^13.0.0",
-        "@testdeck/mocha": "^0.1.2",
-        "@types/chai": "^4.2.19",
-        "@types/chai-as-promised": "^7.1.4",
-        "@types/mocha": "^8.2.2",
-        "@types/node": "^15.12.4",
-        "chai": "^4.3.4",
-        "chai-as-promised": "^7.1.1",
-        "mocha": "^9.0.1",
+        "@liquid-js/rollup-plugin-closure-compiler": "^0.28.3",
+        "@rollup/plugin-commonjs": "^29.1.2",
+        "@rollup/plugin-json": "^6.2.0",
+        "@rollup/plugin-node-resolve": "^16.1.0",
+        "@rollup/plugin-terser": "^1.1.0",
+        "@rollup/plugin-typescript": "^12.4.0",
+        "@types/vscode": "~1.100.0",
+        "@vscode/vsce": "^4.1.1",
+        "google-closure-compiler": "^20261216.0.0",
         "remark-hugo-lint": "^0.2.13",
-        "rollup": "^2.52.2",
-        "rollup-plugin-sourcemaps": "^0.6.3",
-        "source-map-support": "^0.5.19",
-        "vscode": "^1.1.37"
-    },
-    "nyc": {
-        "extension": [
-            ".ts"
-        ],
-        "include": [
-            "src"
-        ],
-        "all": true
+        "rimraf": "^6.1.5",
+        "rollup": "^5.0.2",
+        "tslib": "^2.9.1",
+        "typescript": "<7.0.0"
     }
 }
