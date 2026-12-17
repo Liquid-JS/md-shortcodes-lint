@@ -8,10 +8,9 @@
         "build": "yarn workspaces foreach -Ap --topological-dev run build",
         "test": "yarn workspaces foreach -Ap --topological-dev run test",
         "lint": "eslint . --fix",
-        "lint:md": "yarn workspaces foreach -Rt --from remark-hugo-lint run build && remark-hugo-lint --fix",
+        "lint:md": "yarn workspaces foreach -Rt --from remark-hugo-lint run build && remark-hugo-lint --fix ':!*CHANGELOG.md'",
         "clean": "rimraf \"packages/*/dist\" \"packages/*/*.vsix\"",
         "prepare": "husky",
-        "version": "yarn lint:md",
         "release": "git diff --exit-code && yarn build && lerna publish && yarn workspace vscode-remark-hugo run vs-publish"
     },
     "repository": {
