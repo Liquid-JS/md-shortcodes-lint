@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.3.1](https://github.com/Liquid-JS/md-shortcodes-lint/compare/v0.3.0...v0.3.1) (2026-12-17)
+
+### Bug Fixes
+
+-   **remark-hugo-shortcodes:** keep a shortcode's name in `name`, not `identifier` ([5eeb441](https://github.com/Liquid-JS/md-shortcodes-lint/commit/5eeb441e04633645a3af54ed164a6a1b37033ff2))
+-   **vscode-remark-hugo:** scale the icon to 256 px, within the Marketplace's 1024 px limit ([96433d0](https://github.com/Liquid-JS/md-shortcodes-lint/commit/96433d024fe74f2a8061c8f16eda82d85c8e66be))
+
 # [0.3.0](https://github.com/Liquid-JS/md-shortcodes-lint/compare/v0.2.13...v0.3.0) (2026-12-17)
 
 ### Features

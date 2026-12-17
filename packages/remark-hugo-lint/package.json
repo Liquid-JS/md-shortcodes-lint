@@ -1,6 +1,6 @@
 {
     "name": "remark-hugo-lint",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "description": "remark-based formatter for markdown with Hugo-style shortcodes",
     "type": "module",
     "repository": {
@@ -46,7 +46,7 @@
         "@types/mdast": "^4.0.4",
         "js-yaml": "^5.6.0",
         "remark-gfm": "^4.0.1",
-        "remark-hugo-shortcodes": "^0.3.0",
+        "remark-hugo-shortcodes": "^0.3.1",
         "remark-parse": "^11.0.0",
         "remark-stringify": "^11.0.0",
         "unified": "^11.0.5"

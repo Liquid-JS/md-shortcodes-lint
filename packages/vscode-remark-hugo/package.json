@@ -1,7 +1,7 @@
 {
     "name": "vscode-remark-hugo",
     "displayName": "Hugo markdown formatter",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "description": "remark-based formatter for markdown with Hugo-style shortcodes",
     "private": true,
     "type": "module",
@@ -110,7 +110,7 @@
         "@types/vscode": "~1.100.0",
         "@vscode/vsce": "^4.1.1",
         "google-closure-compiler": "^20261216.0.0",
-        "remark-hugo-lint": "^0.3.0",
+        "remark-hugo-lint": "^0.3.1",
         "rimraf": "^6.1.5",
         "rollup": "^5.0.2",
         "tslib": "^2.9.1",
