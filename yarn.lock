@@ -4516,6 +4516,7 @@ __metadata:
     husky: "npm:^9.1.7"
     mocha: "npm:^12.0.3"
     npm-check-updates: "npm:^23.1.1"
+    remark-hugo-lint: "workspace:^"
     rimraf: "npm:^6.1.5"
     typescript: "npm:<7.0.0"
     typescript-eslint: "npm:^8.76.0"
@@ -5719,7 +5720,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"remark-hugo-lint@npm:^0.2.13, remark-hugo-lint@workspace:packages/remark-hugo-lint":
+"remark-hugo-lint@npm:^0.2.13, remark-hugo-lint@workspace:^, remark-hugo-lint@workspace:packages/remark-hugo-lint":
   version: 0.0.0-use.local
   resolution: "remark-hugo-lint@workspace:packages/remark-hugo-lint"
   dependencies:
