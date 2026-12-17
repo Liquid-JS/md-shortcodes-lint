@@ -30,7 +30,7 @@ describe('remark-hugo-shortcodes', () => {
     describe('parsing', () => {
         it('reads names, named and positional parameters', () => {
             expect(found('A {{< figure src="a.png" "caption" lazy >}} b', inline)).to.deep.equal([{
-                identifier: 'figure',
+                name: 'figure',
                 attributes: [['src', 'a.png'], ['caption'], ['lazy']],
                 closing: false,
                 selfClosing: false,
@@ -41,10 +41,14 @@ describe('remark-hugo-shortcodes', () => {
 
         it('reads closing and self-closing shortcodes', () => {
             const [open, close, self] = found('{{% notice info %}}\nText\n{{% /notice %}} {{< br />}}', inline)
-            expect(open).to.include({ identifier: 'notice', closing: false, startBlock: '{{%' })
-            expect(close).to.include({ identifier: 'notice', closing: true, selfClosing: false })
+            expect(open).to.include({ name: 'notice', closing: false, startBlock: '{{%' })
+            expect(close).to.include({ name: 'notice', closing: true, selfClosing: false })
             expect(close.attributes).to.deep.equal([])
-            expect(self).to.include({ identifier: 'br', selfClosing: true })
+            expect(self).to.include({ name: 'br', selfClosing: true })
+        })
+
+        it('leaves `identifier` to definitions and references, so lint rules don\'t take shortcodes for them', () => {
+            expect(found('See {{< ref "page" >}}.', inline)[0]).to.not.have.property('identifier')
         })
 
         it('keeps the end token and escaped quotes in quoted values', () => {
@@ -68,11 +72,11 @@ describe('remark-hugo-shortcodes', () => {
         })
 
         it('finds only shortcodes on lines of their own without `inlineMode`', () => {
-            expect(found('{{< figure src="a.png" >}}\n\nText {{< icon >}}\n\n{{< a >}} b').map(s => s.identifier)).to.deep.equal(['figure'])
+            expect(found('{{< figure src="a.png" >}}\n\nText {{< icon >}}\n\n{{< a >}} b').map(s => s.name)).to.deep.equal(['figure'])
         })
 
         it('uses the given tokens', () => {
-            expect(found('A [[ x y ]] {{< z >}}', { ...inline, tokens: [['[[', ']]']] }).map(s => s.identifier)).to.deep.equal(['x'])
+            expect(found('A [[ x y ]] {{< z >}}', { ...inline, tokens: [['[[', ']]']] }).map(s => s.name)).to.deep.equal(['x'])
         })
     })
 

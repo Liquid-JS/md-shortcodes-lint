@@ -46,7 +46,7 @@ A shortcode is its start token, a name, parameters separated by whitespace, and 
 ```ts
 interface Shortcode extends Node {
     type: 'shortcode'
-    identifier: string
+    name: string
     // [value] when positional, [name, value] when named
     attributes: Array<[string] | [string, string]>
     closing: boolean

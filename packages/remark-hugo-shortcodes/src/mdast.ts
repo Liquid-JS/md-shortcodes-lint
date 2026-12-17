@@ -7,7 +7,7 @@ export function shortcodeFromMarkdown(tokens: ReadonlyArray<ShortcodeTokens>): F
     return {
         enter: {
             shortcode(token) {
-                this.enter({ type: 'shortcode', identifier: '', attributes: [], closing: false, selfClosing: false, startBlock: '', endBlock: '' }, token)
+                this.enter({ type: 'shortcode', name: '', attributes: [], closing: false, selfClosing: false, startBlock: '', endBlock: '' }, token)
             }
         },
         exit: {

@@ -15,7 +15,8 @@ export type ShortcodeAttribute = [string] | [string, string]
 /** A shortcode, opening, closing (`{{< /name >}}`) or self-closing (`{{< name />}}`) */
 export interface Shortcode extends Node {
     type: 'shortcode'
-    identifier: string
+    // Not `identifier`, which mdast keeps for definitions and the references to them
+    name: string
     attributes: ShortcodeAttribute[]
     closing: boolean
     selfClosing: boolean
@@ -74,8 +75,8 @@ export function parseShortcode(raw: string, [startBlock, endBlock]: ShortcodeTok
         i++
         skipSpace()
     }
-    const identifier = readPlain(true)
-    if (!identifier)
+    const name = readPlain(true)
+    if (!name)
         return
 
     let selfClosing = false
@@ -120,7 +121,7 @@ export function parseShortcode(raw: string, [startBlock, endBlock]: ShortcodeTok
         attributes.push([pending])
 
     return {
-        identifier,
+        name,
         attributes: closing ? [] : attributes,
         closing,
         selfClosing: !closing && selfClosing,
@@ -145,11 +146,11 @@ export function escapeAttribute(value: string, forceQuotes = false) {
 
 /** Writes a shortcode, with its values formatted by `formatValue` */
 export function writeShortcode(node: Shortcode, formatValue: (name: string, value: string) => string = (_, value) => value) {
-    const { identifier, attributes, closing, selfClosing, startBlock, endBlock } = node
+    const { name, attributes, closing, selfClosing, startBlock, endBlock } = node
     let result = startBlock + ' '
     if (closing)
         result += '/'
-    result += identifier
+    result += name
 
     if (attributes.length)
         result += ' ' + attributes
