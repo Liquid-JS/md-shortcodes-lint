@@ -1,6 +1,6 @@
 {
     "name": "remark-hugo-shortcodes",
-    "version": "0.2.13",
+    "version": "0.3.0",
     "description": "remark plugin for Hugo-style shortcodes",
     "type": "module",
     "repository": {

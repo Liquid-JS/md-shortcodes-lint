@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.3.0](https://github.com/Liquid-JS/md-shortcodes-lint/compare/v0.2.13...v0.3.0) (2026-12-17)
+
+### Features
+
+-   move to remark 15, with shortcodes as a micromark extension ([184e027](https://github.com/Liquid-JS/md-shortcodes-lint/commit/184e0275e871cc55f2e849a29514dde3ad06a38a))
+
 ## [0.2.13](https://github.com/HitkoDev/md-shortcodes-lint/compare/v0.2.12...v0.2.13) (2021-06-21)
 
 **Note:** Version bump only for package remark-hugo-shortcodes
